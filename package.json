@@ -15,6 +15,8 @@
     "preview": "vite preview",
     "desktop": "npm run build && electron .",
     "desktop:package": "npm run build && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/package-windows.ps1",
+    "desktop:webview2:package": "npm run build && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/package-webview2.ps1",
+    "desktop:webview2:installer": "npm run build && powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/package-webview2.ps1 -Installer",
     "desktop:validate-editor": "npm --prefix validation/editor run build && electron . --validate-editor",
     "desktop:validate-storage": "node electron/validation/run-storage-check.cjs",
     "android:sync": "npm run build && cap sync android",

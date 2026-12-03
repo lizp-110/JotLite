@@ -42,7 +42,7 @@ try {
                 Add-PackageFile $file.FullName ($appPath + $entry)
             }
         }
-        foreach ($file in @('package.json', 'electron/main.cjs', 'electron/preload.cjs', 'electron/store.cjs', 'electron/webdav.cjs')) {
+        foreach ($file in @('package.json', 'desktop/service.cjs', 'electron/main.cjs', 'electron/preload.cjs', 'electron/store.cjs', 'electron/webdav.cjs')) {
             Add-PackageFile (Join-Path $project $file) ($appPath + $file)
         }
     } finally {

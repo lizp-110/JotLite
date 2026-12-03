@@ -4,7 +4,7 @@ import UiIcon from './UiIcon.vue'
 import { placeMenuAtPoint, vAnchorMenu } from './anchor-menu'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowReactive, shallowRef, watch } from 'vue'
 import {
-  desktopCloud, desktopStore, desktopWindow,
+  desktopChrome, desktopCloud, desktopStore, desktopWindow,
   type CloudEntry, type CloudSettings, type CloudSharedBackup, type UploadResult,
 } from './desktop-platform'
 import RichNoteEditor from './RichNoteEditor.vue'
@@ -35,6 +35,7 @@ const props = defineProps<{ initial: PrototypeData; profileNotice?: string }>()
 const emit = defineEmits<{ profileChange: [message: string] }>()
 const { drafts: recoveredDrafts, ...initialData } = props.initial
 const data = ref<PrototypeData>(initialData)
+watch(() => data.value.theme, theme => desktopChrome?.setTheme(theme), { immediate: true })
 const page = ref<Page>('notes')
 const selectedNoteId = ref('')
 const selectedTaskId = ref('')
@@ -1396,7 +1397,7 @@ function windowAction(action: 'minimize' | 'maximize' | 'close') {
 </script>
 
 <template>
-  <div class="desktop" :inert="closing || profileBusy || noteChangeBusy" :data-theme="data.theme" :style="{ '--accent': data.accent, '--accent-ink': accentInk }">
+  <div class="desktop" :class="{ 'integrated-titlebar': desktopChrome }" :inert="closing || profileBusy || noteChangeBusy" :data-theme="data.theme" :style="{ '--accent': data.accent, '--accent-ink': accentInk }">
     <header class="titlebar">
       <button class="wordmark" type="button" aria-label="JotLite 笔记首页" @click="page = 'notes'">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
@@ -1408,9 +1409,12 @@ function windowAction(action: 'minimize' | 'maximize' | 'close') {
           任务 <span v-if="pendingCount" class="badge" aria-label="待办数量">{{ pendingCount }}</span>
         </button>
       </nav>
+      <span v-if="desktopChrome" class="titlebar-drag" aria-hidden="true"></span>
       <div class="top-actions">
-        <button class="button primary" @click="createNote()"><span aria-hidden="true">＋</span> 新建笔记</button>
-        <button class="button outline" title="同步队列" @click="openSyncDialog"><UiIcon name="sync"/>同步
+        <button class="button primary top-new" aria-label="新建笔记" title="新建笔记" @click="createNote()"><span aria-hidden="true">＋</span><span class="top-new-label">新建笔记</span></button>
+        <button class="button outline top-sync" :title="conflicts ? '同步队列 · 有冲突' : failures ? '同步队列 · 有失败' : '同步队列'"
+          :aria-label="'同步队列' + (pendingUploads.length ? '，' + pendingUploads.length + ' 篇待上传' : '') + (conflicts ? '，有冲突' : failures ? '，有失败' : '')"
+          @click="openSyncDialog"><UiIcon name="sync"/><span class="top-sync-label">同步</span>
           <span v-if="pendingUploads.length" class="badge" :aria-label="pendingUploads.length + ' 篇待上传'">{{ pendingUploads.length }}</span>
           <small v-if="conflicts || failures">{{ conflicts ? '有冲突' : '有失败' }}</small>
         </button>
@@ -1465,9 +1469,13 @@ function windowAction(action: 'minimize' | 'maximize' | 'close') {
 
       <section v-if="selectedNote" class="detail note-detail" :class="{ 'note-editing': editingNote }"
         :aria-label="editingNote ? '笔记正文编辑区' : '笔记预览'">
-        <div class="detail-top note-tools">
+        <div class="detail-top note-tools" :class="{ 'note-tools-preview': !editingNote }">
           <button class="icon-button wide-toggle" aria-label="展开或收起列表" title="展开或收起列表" :aria-expanded="!hiddenList" @click="hiddenList = !hiddenList"><UiIcon name="panel"/></button>
           <button class="icon-button narrow-toggle" aria-label="打开笔记列表" title="打开笔记列表" @click="drawer = true"><UiIcon name="panel"/></button>
+          <template v-if="desktopChrome && !editingNote">
+            <button class="category-chip" title="更改分类" aria-haspopup="dialog" @click="openMove(selectedNote)">{{ categoryName(selectedNote.category) }}</button>
+            <span class="spacer"></span>
+          </template>
           <button class="task-summary button flat" :title="'关联任务 · ' + taskSummary" aria-label="关联任务"
             aria-haspopup="dialog" @click="openLink('note', selectedNote.id)"><svg class="linked-task-icon" viewBox="0 0 1024 1024" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path d="M128 0h64v128a64 64 0 0 0 64 64h512a64 64 0 0 0 64-64V0h64a128 128 0 0 1 128 128v768a128 128 0 0 1-128 128H128a128 128 0 0 1-128-128V128a128 128 0 0 1 128-128z m641.152 355.776l-303.936 303.936-175.872-205.184-72.896 62.464 243.328 283.904 377.216-377.216-67.84-67.904zM768 0v64a64 64 0 0 1-64 64H320a64 64 0 0 1-64-64V0h512z"/>
@@ -1479,10 +1487,12 @@ function windowAction(action: 'minimize' | 'maximize' | 'close') {
             <button class="button primary" :disabled="!selectedDraft || saving" title="保存（Ctrl+S）" @click="saveCurrentNote">保存</button>
           </template>
           <template v-else>
-            <button class="category-chip" title="更改分类" aria-haspopup="dialog" @click="openMove(selectedNote)">{{ categoryName(selectedNote.category) }}</button>
-            <span class="spacer"></span>
-            <button v-if="selectedNote.downloaded" class="button primary" @click="startNoteEditing">编辑</button>
-            <button ref="noteMenuButton" class="button flat" popovertarget="note-menu">更多</button>
+            <template v-if="!desktopChrome">
+              <button class="category-chip" title="更改分类" aria-haspopup="dialog" @click="openMove(selectedNote)">{{ categoryName(selectedNote.category) }}</button>
+              <span class="spacer"></span>
+            </template>
+            <button v-if="selectedNote.downloaded" class="button" :class="desktopChrome ? 'flat note-edit-action' : 'primary'" @click="startNoteEditing">编辑</button>
+            <button ref="noteMenuButton" class="button flat" aria-label="更多操作" title="更多操作" popovertarget="note-menu"><UiIcon v-if="desktopChrome" name="more"/><template v-else>更多</template></button>
             <div id="note-menu" v-anchor-menu="noteMenuButton" popover class="action-menu"
               @click="($event.currentTarget as HTMLElement).hidePopover()">
               <button @click="togglePin(selectedNote)">{{ selectedNote.pinned ? '取消置顶' : '置顶笔记' }}</button>

@@ -60,8 +60,10 @@ const platform = window as Window & {
   jotliteStore?: DesktopStore
   jotliteWindow?: DesktopWindow
   jotliteCloud?: DesktopCloud
+  jotliteChrome?: { setTheme(theme: PrototypeData['theme']): void }
 }
 
 export const desktopStore = platform.jotliteStore
 export const desktopWindow = platform.jotliteWindow
 export const desktopCloud = platform.jotliteCloud
+export const desktopChrome = platform.jotliteChrome

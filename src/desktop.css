@@ -506,6 +506,59 @@
 .note-editing .note-tools .task-summary { width: 34px; padding: 0; flex: none; }
 .task-summary svg, .linked-tasks .quiet-icon { flex: none; }
 .task-summary span, .task-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.desktop.integrated-titlebar { grid-template-rows: 48px minmax(0, 1fr) 32px; }
+.integrated-titlebar .titlebar {
+  gap: 14px; padding: 0 calc(var(--native-caption-width, 144px) + 10px) 0 14px;
+  -webkit-app-region: no-drag; app-region: no-drag;
+}
+.integrated-titlebar .titlebar-drag {
+  flex: 1; min-width: 18px; align-self: stretch;
+  -webkit-app-region: drag; app-region: drag;
+}
+.integrated-titlebar .wordmark {
+  gap: 7px; font-size: 15px !important; letter-spacing: -.025em;
+}
+.integrated-titlebar .brand-mark { width: 22px; height: 22px; border-radius: 6px; }
+.integrated-titlebar .brand-mark i { transform: rotate(-12deg) scale(.8); }
+.integrated-titlebar .top-nav { align-self: stretch; gap: 3px; }
+.integrated-titlebar .top-nav button {
+  position: relative; height: 100%; min-height: 0; border-radius: 0; padding-inline: 9px;
+}
+.integrated-titlebar .top-nav button[aria-current] { background: transparent; }
+.integrated-titlebar .top-nav button[aria-current]::after {
+  position: absolute; content: ""; inset-inline: 8px; bottom: 0; height: 2px;
+  background: var(--accent); border-radius: 2px 2px 0 0;
+}
+.integrated-titlebar .top-actions { margin-left: 0; gap: 3px; flex: none; }
+.integrated-titlebar .top-actions .button { min-height: 30px; padding: 3px 8px; }
+.integrated-titlebar .top-actions .icon-button { width: 30px; height: 30px; }
+.integrated-titlebar .top-actions svg { width: 16px; height: 16px; }
+.integrated-titlebar .top-sync {
+  position: relative; border-color: transparent; background: transparent; color: var(--muted);
+}
+.integrated-titlebar .top-sync:hover { background: var(--wash-hover); }
+.integrated-titlebar .top-sync-label, .integrated-titlebar .top-sync small { display: none; }
+.integrated-titlebar .top-sync:has(small)::after {
+  content: ""; position: absolute; top: 2px; right: 3px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--warning);
+}
+.integrated-titlebar :is(.top-nav, .top-actions) .badge {
+  background: var(--wash); color: var(--accent-text); min-width: 15px; height: 15px; margin-left: 1px;
+}
+.integrated-titlebar .note-tools-preview { min-height: 38px; padding-block: 3px; }
+.integrated-titlebar .note-tools-preview .button { min-height: 29px; padding-block: 3px; }
+.integrated-titlebar .note-tools-preview .note-edit-action { color: var(--accent-text); font-weight: 620; }
+
+@media (max-width: 665px) {
+  .integrated-titlebar .titlebar { gap: 7px; padding-left: 9px; padding-right: calc(var(--native-caption-width, 144px) + 5px); }
+  .integrated-titlebar .top-nav button { padding-inline: 5px; }
+  .integrated-titlebar .top-nav button[aria-current]::after { inset-inline: 4px; }
+  .integrated-titlebar .titlebar-drag { min-width: 12px; }
+}
+@media (max-width: 525px) {
+  .integrated-titlebar .top-new-label { display: none; }
+}
 .linked-tasks { min-width: 0; max-height: 32vh; overflow: auto; }
 .linked-tasks .relation-target { min-width: 0; }
 .linked-tasks .relation-target > :first-child { flex: none; color: var(--muted); }
