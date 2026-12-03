@@ -1,0 +1,51 @@
+<script setup lang="ts">
+const paths = {
+  h1: 'M3 6v12m9-12v12M3 12h9m4 0 3-2v8',
+  h2: 'M2 6v12m8-12v12m-8-6h8m4 0c0-4 7-4 7 0 0 2-3 3-7 6h7',
+  h3: 'M2 6v12m8-12v12m-8-6h8m4-2h6l-4 4c7-2 6 7-2 4',
+  bold: 'M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z',
+  italic: 'M11 4h8M5 20h8m2-16L9 20',
+  underline: 'M6 4v7a6 6 0 0 0 12 0V4M4 21h16',
+  strike: 'M17 6c-2-3-10-3-10 2 0 3 4 3 7 4 6 2 3 8-2 8-3 0-5-1-6-3M3 12h18',
+  headings: 'M4 5v14M14 5v14M4 12h10m3 5 2 2 2-2',
+  bullet: 'M4 6h1m-1 6h1m-1 6h1M9 6h11M9 12h11M9 18h11',
+  ordered: 'M3 5l2-1v5M3 14c2-3 5-1 3 1l-3 4h4M10 6h11m-11 6h11m-11 6h11',
+  task: 'M5 3h14v18H5zM8 12l3 3 5-6',
+  indent: 'M3 5h18M3 19h18M12 10h9m-9 4h9M3 9l4 3-4 3',
+  outdent: 'M3 5h18M3 19h18M12 10h9m-9 4h9M7 9l-4 3 4 3',
+  undo: 'M9 6 4 11l5 5M5 11h9a5 5 0 0 1 5 5v3',
+  redo: 'm15 6 5 5-5 5m4-5h-9a5 5 0 0 0-5 5v3',
+  color: 'm5 16 5-12 5 12m-8-4h6M4 21h16m-3-7 2 2 2-2',
+  highlight: 'm6 13 8-8 5 5-8 8H6zm0 0-3 4v3h3l5-2M3 22h18',
+  table: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16m6-16v16',
+  find: 'M15 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-1.5 3.5L21 21',
+  align: 'M4 5h16M7 10h10M4 15h16M7 20h10',
+  typography: 'M3 7V5h12v2M9 5v14m-3 0h6m3-7h6m-3 0v7m-2 0h4',
+  superscript: 'm4 10 8 9m0-9-8 9m11-13c0-2 5-2 5 0 0 2-5 4-5 5h5',
+  subscript: 'm4 5 8 9m0-9-8 9m11 2c0-2 5-2 5 0 0 2-5 4-5 5h5',
+  details: 'M3 5h18v14H3zM3 10h18m-11 4 2 2 2-2',
+  outline: 'M5 5h14M5 9h9m-5 5h10m-10 5h10',
+  wordCount: 'M3 8h18M3 16h18M9 4 7 20m10-16-2 16',
+  drag: 'M9 5h.1m-0.1 7h.1m-0.1 7h.1M15 5h.1m-.1 7h.1m-.1 7h.1',
+  invisible: 'M18 4h-8a5 5 0 0 0 0 10h2m0-10v16m4-16v16',
+  emoji: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 10h.1m7.9 0h.1M8 14c2 3 6 3 8 0',
+  quote: 'M4 15h6V9H5c0-2 2-4 4-5M14 15h6V9h-5c0-2 2-4 4-5',
+  code: 'm8 7-5 5 5 5m8-10 5 5-5 5',
+  codeBlock: 'M2 3h20v18H2zM8 9l-3 3 3 3m8-6 3 3-3 3',
+  math: 'M19 4H5l7 8-7 8h14',
+  rule: 'M3 12h18',
+  link: 'm10 8 3-3a4 4 0 0 1 6 6l-3 3m-2 2-3 3a4 4 0 0 1-6-6l3-3m0 6 8-8',
+  image: 'M3 4h18v16H3zM4 18l6-7 4 4 3-3 4 5M16 8h1',
+  more: 'M4 12h1m6 0h1m6 0h1',
+  folder: 'M3 6h6l2 2h10v12H3z',
+  sync: 'M4 10a8 8 0 0 1 14-4l2 2M20 3v5h-5M20 14a8 8 0 0 1-14 4l-2-2M4 21v-5h5',
+  panel: 'M3 4h18v16H3zM9 4v16',
+  settings: 'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1M13 3v6M7 9v6m8 0v6',
+  pin: 'm8 3 10 3-3 4v4l2 3-13-4 4-2 2-4zM10 15l-3 7',
+  trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'
+}
+defineProps<{ name: keyof typeof paths }>()
+</script>
+<template>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="paths[name]"/></svg>
+</template>

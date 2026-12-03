@@ -1,0 +1,46 @@
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light dark;
+  color: #192923;
+  background: #f4f7f3;
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+}
+
+.welcome {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.welcome p {
+  margin: 0;
+  color: #486258;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #eff5f0;
+    background: #172620;
+  }
+
+  .welcome p {
+    color: #b0c6b9;
+  }
+}
